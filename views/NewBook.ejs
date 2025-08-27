@@ -1,0 +1,51 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container">
+<h2><%= book ? 'Edit Book' : 'Add a New Book' %></h2>
+  <form action="<%= action %>" method="POST" >
+  <div class="mb-3">
+    <label>Title</label>
+    <input type="text" name="newtitle" value="<%= book ? book.title : '' %>" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Author</label>
+    <input type="text" name="newauthor" value="<%= book ? book.author : '' %>" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Rating (1-10)</label>
+    <input type="number" name="newrating" min="1" max="10" value="<%= book ? book.rating : '' %>" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Content</label>
+    <textarea name="newnotes" required><%= book ? book.notes : '' %></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Read more</label>
+    <textarea name="newreadmore" required><%= book ? book.readmore : '' %></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Amazon link</label>
+    <input type="url" name="newlink" value="<%= book ? book.link : '' %>" required>
+  </div>
+
+  <div class="mb-3">
+  <label>ISBN</label>
+  <input type="text" name="newisbn" value="<%= book ? book.isbn : '' %>" required>
+</div>
+
+  <div class="d-flex justify-content-end">
+  <button type="submit" class="btn custom-btn"><%= book ? 'Save' : 'Save' %></button>
+</div>
+      
+    </form>
+  </div>
+
+
+
+<%- include("partials/footer.ejs") %>
+

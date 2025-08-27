@@ -1,0 +1,48 @@
+<%- include("partials/header.ejs") %>
+
+<div class="box" id="heading">
+     <div class="d-flex justify-content-between align-items-center mb-3"> 
+          <h1>AYSHATHUL DANA</h1> 
+          <strong><a id="AddBook" href="/add">Add Book</a></strong>
+     </div>
+    <h2>BOOKS I'VE READ</h2>
+    <p>This website is a collection of the books I have read, along with summaries and detailed notes for each.
+         The notes are meant to highlight the key ideas and insights from every book in a clear and simple way.</p>
+    <p>You can browse the list by <a href="">title</a>, <a href="">newest</a>, or <a href="">rating</a> , with <strong>my top recommendations shown at the top</strong>.
+         The collection is updated regularly as I continue reading, so check back for new reviews. </p>
+    <p> While these notes are written as a personal reference, they are shared here in the hope that they may also be useful to other readers.
+         For questions or suggestions, please see <strong><a href="">the FAQ page</a></strong> or get in touch by <a href="">email</a>.</p>
+</div>
+
+<hr class="dashed-line">
+
+
+<div class="box mb-3">
+  <ul id="BooksList" class="list-unstyled">
+    <% books.forEach(book => { %>
+      <li class="mb-4 clearfix">
+        <img src="<%= book.cover %>"
+         class="img-fluid rounded float-start me-3 mb-2"
+         alt="Book cover"
+         onerror="this.onerror=null; this.src='/images/nocover.png';">
+
+        <h3 class="fw-bold "><%= book.title %>-<%= book.author  %></h3>
+        <p class="mb-1">
+          <small class="text-body-secondary">
+            DATE READ: <%= book.date_read.toDateString() %>.  
+            HOW STRONGLY I RECOMMEND IT: <%= book.rating %>/10
+          </small>
+        </p>
+        <p><%= book.notes %></p>
+        <p> <strong><a href="<%= book.readmore %>">Read my notes</a></strong> or go to <strong><a href="<%= book.amazonlink %>">the Amazon page</a></strong> for more details and reviews.</p>
+        
+        <div class="float-end mb-3">
+        <a href="/edit/<%= book.id %>" class="btn btn-warning btn-outline-secondary">Edit</a>
+        <a href="/delete/<%= book.id %>" class="btn btn-light btn-outline-dark ">Delete</a>
+        </div>
+      </li>
+    <% }) %>   
+  </ul>
+</div>
+
+<%- include("partials/footer.ejs") %>
